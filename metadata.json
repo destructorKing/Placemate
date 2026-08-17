@@ -1,0 +1,6 @@
+{
+  "name": "PlaceMate JSSATEB",
+  "description": "PlaceMate JSSATEB - Campus Placement Management Portal with Spring Boot 3 & React, JWT auth, eligibility engine, AI resume match scoring, and placement analytics dashboard.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,67 @@
+spring:
+  application:
+    name: placement-management-portal
+
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:mysql://localhost:3306/placement_portal_db?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC}
+    username: ${SPRING_DATASOURCE_USERNAME:placement_user}
+    password: ${SPRING_DATASOURCE_PASSWORD:placement_secret}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      maximum-pool-size: 15
+      minimum-idle: 5
+      idle-timeout: 300000
+      connection-timeout: 20000
+
+  jpa:
+    database-platform: org.hibernate.dialect.MySQLDialect
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+  mail:
+    host: ${SPRING_MAIL_HOST:smtp.gmail.com}
+    port: ${SPRING_MAIL_PORT:587}
+    username: ${SPRING_MAIL_USERNAME:placement-notifications@university.edu}
+    password: ${SPRING_MAIL_PASSWORD:smtp_app_password}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:404E635266556A586E3272357538782F413F4428472B4B6250645367566B5970}
+    expiration-ms: 86400000 # 24 hours
+
+  aws:
+    s3:
+      bucket-name: ${AWS_S3_BUCKET:campus-placement-resumes}
+      region: ${AWS_S3_REGION:us-east-1}
+      access-key: ${AWS_ACCESS_KEY:AKIAEXAMPLEKEY123}
+      secret-key: ${AWS_SECRET_KEY:secretKeyExample456789}
+
+  ai:
+    service-url: ${AI_SERVICE_URL:http://localhost:8000/api/v1/score-resume}
+
+server:
+  port: 8080
+  error:
+    include-message: always
+    include-binding-errors: always
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
